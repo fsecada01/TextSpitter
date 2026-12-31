@@ -4,6 +4,7 @@ from tempfile import SpooledTemporaryFile
 import pytest
 from pytest_lazy_fixtures import lf
 
+from TextSpitter import TextSpitter
 from TextSpitter.core import FileExtractor
 from TextSpitter.main import WordLoader
 
@@ -45,6 +46,10 @@ def txt_spooled(sample_txt):
 def test_file_extractor_txt(file_input, sample_txt):
     extractor = FileExtractor(file_obj=file_input, filename="sample.txt")
     assert extractor.text_file_read() == sample_txt
+
+
+def test_empty_bytes_take_precedence_over_existing_file(txt_file):
+    assert TextSpitter(file_obj=b"", filename=str(txt_file)) == ""
 
 
 # WordLoader only accepts str | Path — stream inputs belong on FileExtractor
