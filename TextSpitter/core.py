@@ -135,7 +135,7 @@ class FileExtractor:
             file_attr: str
         """
 
-        if filename and not file_obj:
+        if filename and file_obj is None:
             self.file = Path(filename)
             self.file_ext = filename.split(".")[
                 -1
